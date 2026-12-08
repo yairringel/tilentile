@@ -310,6 +310,64 @@
 
         /* ---------- Phones ---------- */
         @media (max-width: 760px) {
+            /* Thinner white frame so the content gets more of the screen */
+            body {
+                padding: 0 8px;
+            }
+
+            /* Top bar: logo and language buttons side by side, not overlapping */
+            header {
+                justify-content: space-between;
+                gap: 12px;
+                padding: 10px 12px;
+            }
+
+            header img {
+                min-width: 0;
+                max-height: 30px;
+            }
+
+            .lang-toggle {
+                position: static;
+                flex-shrink: 0;
+                font-size: 13px;
+            }
+
+            .lang-toggle button {
+                padding: 6px 10px;
+            }
+
+            /* Picture uses the full width */
+            .scene {
+                width: 100%;
+            }
+
+            /* Labels drawn larger so they stay readable on the small picture */
+            .area-label {
+                font-size: 52px;
+                stroke-width: 7px;
+            }
+
+            /* "Custom designs" is near the right edge: line its text up to end
+               just inside the picture so it is not cut off
+               (in Hebrew/Arabic the text runs right-to-left, so "start" is the right side) */
+            .area-label[data-i18n="customDesigns"] {
+                text-anchor: end;
+                transform: translateX(120px);
+            }
+
+            [dir="rtl"] .area-label[data-i18n="customDesigns"] {
+                text-anchor: start;
+            }
+
+            .category {
+                scroll-margin-top: 70px;
+            }
+
+            .categories {
+                padding: 28px 16px 0;
+            }
+
             .category,
             .category.wide {
                 grid-template-columns: 1fr;
